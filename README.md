@@ -50,4 +50,9 @@ Below are examples of synthetic MRI slices produced by the trained model.
 ### Output 2
 ![Synthetic MRI Example](/Users/abhishek/Desktop/Projects/syntheticMRIgen/output/syn_182.png)
 
-## Repository Structure
+## Future Work
+
+- Improve image fidelity with longer diffusion training
+- Use conditional diffusion models
+- Extend to 3D MRI generation
+- Integrate with advanced tumor segmentation models
