@@ -1,13 +1,14 @@
 import os
-import cv2
-import torch
-import numpy as np
-import nibabel as nib
-from tqdm import tqdm
-from torch.utils.data import Dataset, DataLoader
-from monai.networks.schedulers import DDPMScheduler
 
-from models import diffusion_model
+import cv2
+import nibabel as nib
+import numpy as np
+import torch
+from monai.networks.schedulers import DDPMScheduler
+from torch.utils.data import DataLoader, Dataset
+from tqdm import tqdm
+
+from model import diffusion_model
 
 
 DATASET_DIR = "data/brats"
@@ -37,7 +38,7 @@ def extract_slices():
 
         for file in files:
 
-            if not file.endswith(".nii"):
+            if not (file.endswith(".nii") or file.endswith(".nii.gz")):
                 continue
 
             path = os.path.join(root, file)
@@ -53,7 +54,11 @@ def extract_slices():
 
                 img = cv2.resize(img, (IMAGE_SIZE, IMAGE_SIZE))
 
-                img = (img - img.min()) / (img.max() - img.min())
+                img_range = img.max() - img.min()
+                if img_range == 0:
+                    continue
+
+                img = (img - img.min()) / img_range
 
                 img = (img * 255).astype("uint8")
 
@@ -68,7 +73,10 @@ class MRIDataset(Dataset):
 
     def __init__(self, image_dir):
 
-        self.images = os.listdir(image_dir)
+        self.images = sorted(
+            file_name for file_name in os.listdir(image_dir)
+            if file_name.lower().endswith(".png")
+        )
         self.image_dir = image_dir
 
     def __len__(self):
@@ -90,6 +98,11 @@ class MRIDataset(Dataset):
 def train():
 
     dataset = MRIDataset(SLICE_DIR)
+    if len(dataset) == 0:
+        raise ValueError(
+            f"No PNG slices found in {SLICE_DIR}. "
+            "Run slice extraction on a populated dataset first."
+        )
 
     loader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)
 

@@ -42,13 +42,13 @@ The diffusion model uses:
 Below are examples of synthetic MRI slices produced by the trained model.
 
 ### Output 1
-![Synthetic MRI Example](/Users/abhishek/Desktop/Projects/syntheticMRIgen/output/syn_82.png)
+![Synthetic MRI Example](output/syn_82.png)
 
 ### Output 2
-![Synthetic MRI Example](/Users/abhishek/Desktop/Projects/syntheticMRIgen/output/syn_99.png)
+![Synthetic MRI Example](output/syn_99.png)
 
-### Output 2
-![Synthetic MRI Example](/Users/abhishek/Desktop/Projects/syntheticMRIgen/output/syn_182.png)
+### Output 3
+![Synthetic MRI Example](output/syn_182.png)
 
 ## Future Work
 
